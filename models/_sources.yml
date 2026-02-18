@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw_adsb
+    schema: dbt_dev 
+    description: "Airflow-ingested ADS-B raw telemetry"
+    tables:
+
+      - name: raw_adsb_observations
+        description: "Raw ADS-B message stream"
