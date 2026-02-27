@@ -1,10 +1,14 @@
 version: 2
 
 sources:
+  - name: faa_raw
+    schema: dbt_dev
+    tables:
+      - name: raw_faa_registry
+
   - name: raw_adsb
     schema: dbt_dev 
     description: "Airflow-ingested ADS-B raw telemetry"
     tables:
-
       - name: raw_adsb_observations
         description: "Raw ADS-B message stream"

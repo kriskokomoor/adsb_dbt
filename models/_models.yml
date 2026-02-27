@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_faa__aircraft_registration
+    columns:
+      - name: aircraft_hex
+        description: "Normalized ADS-B/ICAO hex identifier from FAA registry."
+
+  - name: int_faa__aircraft_registration_latest
+    description: "Latest FAA registration row per aircraft hex for deterministic joins."
+    columns:
+      - name: aircraft_hex
+        tests:
+          - not_null
+          - unique
+
+  - name: int_adsb__aircraft_state_enriched
+    description: "ADS-B aircraft state enriched with FAA registration details."
+
+  - name: prod_aircraft_gon_landing_tracker_enriched
+    description: "Landing session tracker around GON with FAA registration attributes."
+    columns:
+      - name: aircraft_hex
+        tests:
+          - not_null
+      - name: first_contact_ts
+        tests:
+          - not_null
